@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | Gmail to Slack</title>
+    <style>
+        :root {
+            --primary-color: #5f48ea;
+            --text-color: #292d34;
+            --light-bg: #f8f9fa;
+            --border-color: #e9ebf0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--light-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 10px 0;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+        }
+
+        header p {
+            margin: 0;
+            color: #7c828d;
+            font-size: 1.1rem;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #1d1c1d;
+            margin-top: 25px;
+        }
+
+        p, li {
+            font-size: 16px;
+            color: #4a4f5a;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .highlight-box {
+            background-color: #fff0f4;
+            border-left: 4px solid #e01e5a;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            color: #e01e5a;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--light-bg);
+            border-top: 1px solid var(--border-color);
+            color: #7c828d;
+            margin-top: 60px;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        code {
+            background-color: #f0f1f3;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #e01e5a;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Privacy Policy</h1>
+        <p>Gmail to Slack</p>
+        <p style="font-size: 0.9rem; margin-top: 15px;">Effective Date: <script>document.write(new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }));</script></p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Introduction</h2>
+            <p>Welcome to <strong>Gmail to Slack</strong> ("we," "our," or "us"). We are committed to protecting your privacy. This Privacy Policy explains how our Chrome Extension collects, uses, and safeguards your information when you use our services to clip web content, take screenshots, and save Gmail threads directly to Slack.</p>
+        </section>
+
+        <section>
+            <h2>1. Information We DO NOT Collect</h2>
+            <div class="highlight-box">
+                <p><strong>Zero Content Retention:</strong> We do not read, log, or store the contents of your web clips, your screenshots, or your private Gmail emails on our servers.</p>
+            </div>
+            <p>All core functionalities (compiling emails, capturing screen data, and extracting web text) are performed locally within your browser. When you click "Save," this data is transmitted securely and directly from your browser to Slack's official API. It never passes through our databases.</p>
+        </section>
+
+        <section>
+            <h2>2. Information We Collect</h2>
+            <p>To provide you with a seamless and secure experience, we collect the following limited data:</p>
+            <ul>
+                <li><strong>Authentication Data:</strong> When you connect your Slack account, we use secure OAuth 2.0. We store your Slack Access Token, Slack User ID, Name, and Email address securely in our backend database (powered by Supabase) to maintain your connection and subscription status.</li>
+                <li><strong>Anonymous Usage Analytics:</strong> We use Google Analytics 4 (GA4) to track non-personally identifiable usage data. This includes events like extension installations, uninstalls, and generic button clicks (e.g., "Save Clip", "Take Screenshot") to help us improve the extension.</li>
+                <li><strong>Local Storage Data:</strong> We store your Slack channels, recent destinations, and active tokens locally on your device's browser using Chrome's secure `chrome.storage.local` API for faster load times.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>3. Chrome Extension Permissions Justification</h2>
+            <p>Our extension requires specific permissions to function. Here is exactly why we request them:</p>
+            <ul>
+                <li><code>activeTab</code> & <code>scripting</code>: Required to capture the title and URL of the current page, and to execute the screenshot-capture logic on the visible tab.</li>
+                <li><code>identity</code>: Required to securely launch the Slack OAuth login flow without exposing your credentials.</li>
+                <li><code>storage</code>: Required to cache your Slack channels and Direct Messages locally so the extension opens instantly.</li>
+                <li><strong>Host Permissions</strong> (<code>mail.google.com</code>, <code>slack.com</code>): Required to inject the floating "Save Thread" widget exclusively into your Gmail interface, and to transmit your saved content to Slack.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>4. Third-Party Services</h2>
+            <p>We utilize trusted third-party infrastructure to operate the extension:</p>
+            <ul>
+                <li><strong>Slack API:</strong> To authenticate your account and receive the messages, files, and screenshots you choose to send.</li>
+                <li><strong>Supabase:</strong> To securely handle the OAuth token exchange and manage user authentication records.</li>
+                <li><strong>Google Analytics:</strong> To monitor overall extension health and feature usage.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>5. Data Retention and Deletion</h2>
+            <p>You have full control over your data. If you wish to revoke our access:</p>
+            <ol>
+                <li>Open the extension and navigate to the <strong>Settings</strong> tab.</li>
+                <li>Click <strong>Disconnect</strong>. This will immediately flag your account as uninstalled in our database and wipe all tokens and cached data from your local browser.</li>
+                <li>You may also revoke the app's permissions directly from your Slack Workspace settings at any time.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>6. Changes to This Policy</h2>
+            <p>We may update this Privacy Policy from time to time to reflect changes in our practices or for other operational, legal, or regulatory reasons. Any updates will be reflected on this page.</p>
+        </section>
+
+        <section>
+            <h2>7. Contact Us</h2>
+            <p>If you have any questions, concerns, or feature requests regarding this Privacy Policy or the extension, please reach out to us via our official feedback channel:</p>
+            <p><strong><a href="https://forms.gle/nBDWys9L48nJCVjZ6" target="_blank" rel="noopener noreferrer">Submit Feedback or Bug Report &rarr;</a></strong></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; <script>document.write(new Date().getFullYear());</script> Gmail to Slack. All rights reserved.</p>
+        <p style="font-size: 12px; margin-top: 10px;">Not affiliated with, sponsored by, or endorsed by Slack Technologies, LLC.</p>
+    </footer>
+
+</body>
+</html>
